@@ -1,6 +1,6 @@
 # iPAQ and Zaurus SVG frames
 
-Photo-based SVG frames for placing screenshots in HP iPAQ and Sharp Zaurus devices. Device SVGs mark the display with `rect#screen`. The SVGs are self-contained and can be used as compositing layers or interactive targets in a simulator.
+Photo-based SVG frames for placing screenshots in HP iPAQ and Sharp Zaurus devices, with [3D models](#3d-models) of three of them. Device SVGs mark the display with `rect#screen`. The SVGs are self-contained and can be used as compositing layers or interactive targets in a simulator.
 
 Previews use a consistent approximate physical scale. Click a preview to open its SVG.
 
@@ -119,6 +119,104 @@ The standalone h2200 keyboard drawing uses h2200 frame coordinates and can be ov
 
 The Photosmart camera has front, away-facing, elevated and animated swivel drawings. Compose a camera onto a device with `--camera front`, `--camera away` or `--camera swivel`; `all --camera front` generates variants for supported devices. Camera placement follows the device's SD slot. The C700 laptop's display and hinge obscure a camera at the rear edge.
 
+## 3D models
+
+Three devices are also available as GLB files, for web pages, 3D programs and rendered pictures. Shapes and places were measured from photographs. The models are made for looking at, not for 3D printing.
+
+| Device | File | Size | What moves |
+|---|---|---|---|
+| iPAQ h2210 (h2200 series) | [`h2200/ipaq-h2200.glb`](h2200/ipaq-h2200.glb) | 11.2 MB | buttons, joystick, stylus, card slot cover, battery |
+| iPAQ hx2790 (hx2700 series) | [`hx2700/hx2700.glb`](hx2700/hx2700.glb) | 12.9 MB | buttons, flip cover, stylus, card covers, battery |
+| Zaurus SL-5500 (Collie), German keyboard | [`sl-5500/sl-5500.glb`](sl-5500/sl-5500.glb) | 14.7 MB | buttons, keys, keyboard slider, flip cover, stylus, connector door, battery |
+
+GitHub does not show GLB files: download one and open it in a 3D program, or [make pictures](#build-the-models) with the scripts. Those pictures have the full materials. The GLB has the same surfaces baked into textures, so fine grain in the paint is a little softer there.
+
+### Use a model
+
+Sizes are in metres, +Y is up and the display faces +Z. The origin is the middle of the closed device. Paint and chrome need surroundings to mirror: give the scene an environment map. The files need no glTF extensions.
+
+The display is off. Put a screenshot of 240 × 320 pixels, or a multiple of it, on the `screen` part. In [three.js](https://threejs.org/):
+
+```js
+const gltf = await new GLTFLoader().loadAsync("sl-5500/sl-5500.glb");
+scene.add(gltf.scene);
+
+const picture = await new THREE.TextureLoader().loadAsync("screenshot.png");
+picture.flipY = false;
+picture.colorSpace = THREE.SRGBColorSpace;
+picture.magFilter = THREE.NearestFilter;
+gltf.scene.getObjectByName("screen").material =
+  new THREE.MeshBasicMaterial({ map: picture, toneMapped: false });
+```
+
+Everything that moves is a part of its own with an animation clip. A clip can be played, or held at any moment:
+
+```js
+const mixer = new THREE.AnimationMixer(gltf.scene);
+const action = mixer.clipAction(THREE.AnimationClip.findByName(gltf.animations, "slider-open"));
+action.setLoop(THREE.LoopOnce);
+action.clampWhenFinished = true;                // stay open
+action.play();                                  // call mixer.update(seconds) for every frame
+// or show the end position at once:
+// action.time = action.getClip().duration; mixer.update(0);
+```
+
+### Parts and clips
+
+All models have `body`, `screen`, `window`, `stylus`, `battery` and `battery-door`. Buttons and lights use the names of the SVG drawings.
+
+| Model | Buttons and keys | Lights | Other parts |
+|---|---|---|---|
+| h2210 | `button-calendar`, `button-contacts`, `button-mail`, `button-itask`, `button-power`, `joystick` | `led-bluetooth`, `led-power` | `slot-cover`, `battery-latch`, `stick-housing`, `window-border` |
+| hx2790 | `button-calendar`, `button-contacts`, `button-mail`, `button-itask`, `button-power`, `button-record`, `button-select`, `direction-pad` | `led-radio`, `led-charge` | `cover`, `cf-insert`, `sd-insert`, `battery-latch`, `face`, `back` |
+| SL-5500 | `button-calendar`, `button-contacts`, `button-home`, `button-menu`, `button-mail`, `button-cancel`, `button-ok`, `button-cursor`, `button-select`, `key-q` and the other keys | `led-mail`, `led-charge` | `slider`, `cover`, `io-cover`, `battery-switch` |
+
+Parts whose name ends in `-hidden` or `-inside` hold the unseen faces of a part. Symbols on the keys of the hx2790 are the `icon-*` parts and move with their button.
+
+| Clip | Model | What it does |
+|---|---|---|
+| `press-*` | all | Presses a button or key and lets it go: `press-calendar`, `press-joystick`, `press-key-q` |
+| `press-up`, `press-down`, `press-left`, `press-right` | all | Presses one edge of the direction pad or joystick |
+| `led-*-on`, `leds-on` | all | Lights one LED, or all of them. Play it with `clampWhenFinished` to keep the light on |
+| `led-*-blink` | all | Lights the LED once; repeat the clip to blink. The light itself is the part `led-*-lit`, with scale 0 at rest |
+| `stylus-out` | all | Pulls the stylus out |
+| `battery-door-open` | all | Unlocks the battery door and takes it off |
+| `battery-out` | all | Takes the battery out. On the h2210 and SL-5500, play it with `battery-door-open`; on the hx2790 it moves the door too and lays both beside the device |
+| `cover-open` | hx2790, SL-5500 | Shows the flip cover and opens it. The cover has scale 0 at rest |
+| `slider-open` | SL-5500 | Opens the slider in front of the keyboard |
+| `battery-switch-open`, `io-cover-open` | SL-5500 | Moves the battery switch; opens the door of the connector |
+| `slot-cover-out` | h2210 | Takes the cover out of the CompactFlash slot |
+| `cf-insert-out`, `sd-insert-out` | hx2790 | Takes the covers out of the card slots |
+
+### What is a guess
+
+Some places are not visible, or only in small pictures, and were estimated:
+
+- h2210: the inside of the card slots and of the headphone jack, the latch hooks in the connector, the height of the raised Windows logo, the depth of the screws, the small print on the battery and the path of the battery door.
+- hx2790: the tint, arms and hinge of the flip cover, the inside of the connector and of the battery bay, the thickness of the card covers and the unreadable small print. Places on the ends and sides partly come from pictures of the hx2110 and hx2750, which have the same case.
+- SL-5500: the thickness (17.4 mm, with pictures between 16.7 and 18 mm), the height of the touch panel above the display, the milkiness and the two feet of the flip cover, the depth of the battery bay, of the SD notch and of the thumb recess, and the underside of the slider.
+
+Serial, part and approval numbers are zeros, bar codes hold no data and the licence sticker of the hx2790 has lines instead of text.
+
+### Build the models
+
+The models are Python scripts for [Blender](https://www.blender.org/) 5.2; no other modules are needed. Set `BLENDER` when the program is not found. The fonts are searched in the system's font folders or in `IPAQ_FONTS`.
+
+```sh
+python3 3d/generate3d.py --list
+python3 3d/generate3d.py all --bake --render        # GLB files with textures, and pictures of all sides
+python3 3d/generate3d.py sl-5500 --output-dir out   # quick, without textures
+python3 3d/generate3d.py h2200 --no-build --render --views front --screen screenshot.png
+python3 3d/generate3d.py all --check                # size, parts, clips and textures; needs no Blender
+python3 3d/test_3d.py
+```
+
+When only clips change, no new textures are needed: build without `--bake` and take over the clips with `python3 3d/glb.py --clips-from out/sl-5500/sl-5500.glb sl-5500/sl-5500.glb`.
+
+Without `--bake`, two builds give the same bytes. With `--bake`, the textures differ slightly from run to run. The scenes with the full materials are written to `masters/` and the pictures to `preview-3d-*.png` beside each model; neither is part of the repository.
+
+`3d/collie.py`, `3d/h2210.py` and `3d/hx2790.py` describe the devices, `3d/kit.py` explains the coordinates, and `3d/sample.py` is a small example to start a new device from. `3d/compare.py` puts a model beside a photograph, seen from the same place and in the same light, and measures the difference in mm.
+
 ## Generate and validate
 
 Python 3.8+ and `fontTools` are required for artwork generation. Fonts are read from `/Library/Fonts` by default; set `IPAQ_FONTS` or use `--fonts DIR` to choose another directory.
@@ -155,6 +253,14 @@ Previews are PNG files and are not regenerated by `generate.py`. To render an SV
 | BeagleBoard-xM | [Jason Kridner](https://www.flickr.com/photos/jadon/4628638744/); [BeagleBoard xM.JPG](https://commons.wikimedia.org/wiki/File:BeagleBoard_xM.JPG), Mapper 07; the author's [photographs](https://www.flickr.com/photos/koenkooi/); [BeagleBoard-xM rev C design files](https://github.com/beagleboard/beagleboard-xm), Gerald Coley, BeagleBoard.org (CC BY-SA 3.0) |
 | HP Photosmart camera | [HP PhotoSmart SDIO Kamera.jpg](https://commons.wikimedia.org/wiki/File:HP_PhotoSmart_SDIO_Kamera.jpg), Afrank99 |
 
+The [3D models](#3d-models) use more pictures, for measuring only:
+
+| 3D model | Reference |
+|---|---|
+| iPAQ h2210 | The author's device and photographs; [HP Product Overview](https://hp.com/ctg/Manual/c00046403.pdf); reviews by [mobile-review.com](https://mobile-review.com/pda/review/hp-ipaq2210.shtml), [iXBT](https://www.ixbt.com/pda/ipaq-2210.shtml), [The Gadgeteer](https://the-gadgeteer.com/2003/08/04/hp_ipaq_2215_pocket_pc_review/), [Digital Reviews](https://www.digitalreviews.net/reviews/mobile/hp-ipaq-2210/) and [ITmedia](https://www.itmedia.co.jp/mobile/0309/25/n_h2210.html) |
+| iPAQ hx2790 | The author's device and photographs; [HP iPAQ hx2110 photographs](https://commons.wikimedia.org/wiki/Category:HP_iPAQ_hx2110), Yuri Litvinenko; the [hx2750](https://mobile-review.com/pda/review/hp-ipaq-hx2750-en.shtml) and [hx2110](https://mobile-review.com/pda/review/hp-ipaq-hx2110-en.shtml) reviews by mobile-review.com |
+| Zaurus SL-5500 | The author's device and photographs; [Sharp Zaurus SL-5500G.jpg](https://commons.wikimedia.org/wiki/File:Sharp_Zaurus_SL-5500G.jpg), Wusel007; [Sharp Start-up Guide](https://archive.org/details/ZaurusSL5500Software); [PC Watch](https://pc.watch.impress.co.jp/docs/2002/0226/zaurus.htm) and [Keitai Watch](https://k-tai.watch.impress.co.jp/cda/article/event/8647.html), Impress; [The Gadgeteer](https://the-gadgeteer.com/2001/12/11/sharp_zaurus_sl_5000d_review/) review of the SL-5000D |
+
 Third-party reference photographs are not included in this repository. Device names and marks identify the depicted products.
 
-The SVG drawings are licensed under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). The scripts are licensed under [GPL-2.0-or-later](LICENSES/GPL-2.0-or-later.txt). Font-derived outlines use Comfortaa, Mukta, Open Sans, Noto Sans CJK JP and Roboto under their respective font licences; see `REUSE.toml`.
+The SVG drawings, the 3D models and the previews are licensed under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). The scripts are licensed under [GPL-2.0-or-later](LICENSES/GPL-2.0-or-later.txt). Font-derived outlines use Comfortaa, Didact Gothic, Liberation Sans, Mukta, Open Sans, Noto Sans CJK JP, Noto Sans SC and Roboto under their respective font licences; see `REUSE.toml`.
