@@ -346,7 +346,7 @@ def problems(filename, required=(), final=False):
     names = [node.get("name") for node in document["nodes"]]
     found += [f"node name {name} is used twice" for name in sorted(set(names))
               if names.count(name) > 1]
-    found += [f"node {name} is missing" for name in ("screen", *required) if name not in names]
+    found += [f"node {name} is missing" for name in required if name not in names]
     if document.get("extensionsRequired"):
         found.append(f"requires extensions {document['extensionsRequired']}")
     for node in document["nodes"]:

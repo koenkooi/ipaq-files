@@ -58,7 +58,8 @@ FONTS = {"sans": "OpenSans_Regular.ttf", "sans-bold": "OpenSans_Bold.ttf",
          "helvetica-bold": "LiberationSans-Bold.ttf",
          "helvetica-italic": "LiberationSans-Italic.ttf"}
 # where they are looked for, after $IPAQ_FONTS
-FONT_FOLDERS = ("/Library/Fonts", "~/Library/Fonts", "~/.fonts", "/usr/share/fonts/truetype/liberation")
+FONT_FOLDERS = ("/Library/Fonts", "~/Library/Fonts", "~/.fonts", "/usr/share/fonts/truetype/liberation",
+                "/System/Library/Fonts", "/System/Library/Fonts/Supplemental")
 
 
 class Kit(surface.Surfaces):

@@ -36,7 +36,10 @@ sys.dont_write_bytecode = True
 import glb  # noqa: E402
 
 # model name on the command line: device module
-MODELS = {"sl-5500": "collie", "h2200": "h2210", "hx2700": "hx2790"}
+MODELS = {"sl-5500": "collie", "h2200": "h2210", "hx2700": "hx2790",
+          "sandisk-connectplus": "card_connectplus", "sandisk-cf-256mb": "card_cf256",
+          "integral-cf-512mb": "card_cf512", "sandisk-sd-2gb": "card_sd2",
+          "sandisk-ultra-sd-8gb": "card_sd8", "sdxc-64gb": "card_sdxc"}
 EXAMPLES = {"sample": "sample"}
 BLENDER = ("blender", "/Applications/Blender.app/Contents/MacOS/Blender")
 
