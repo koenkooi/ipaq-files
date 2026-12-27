@@ -13,6 +13,8 @@ built in (a, b): a along the row of pins (0 to 42.8), b from the rear edge to th
 
 import numpy as np
 
+import drawing
+import finish
 import outline as ol
 
 STEP = 0.012            # one layer of print above the other
@@ -26,6 +28,13 @@ def inks(kit, **colours):
         kit.material(name.replace("_", "-"), like="white", colour=colour, **PRINT)
 
 
+def drawing_of(kit):
+    """The flat drawing that grows along with the model."""
+    if not hasattr(kit, "drawing"):
+        kit.drawing = drawing.Drawing(kit)
+    return kit.drawing
+
+
 # ---------------------------------------------------------------------- print
 
 
@@ -37,6 +46,8 @@ class Print:
         self.kit, self.at, self.top, self.side = kit, np.array(at, float), level, side
         self.sign, self.depth, self.outline = (1 if side == "front" else -1), depth, None
         self.things, self.count = [], 0
+        self.group, self.limit = "print", ""
+        self.flat = drawing_of(kit)
 
     def spot(self, points):
         """Device places of points on the print."""
@@ -50,6 +61,11 @@ class Print:
         self.count += 1
         name = f"print-{self.count}"
         moved = [self.spot(shape) for shape in outlines]
+        if self.depth:
+            self.flat.relief(self.side, self.group, moved, self.flat.colour(material))
+        else:
+            self.flat.fill(self.side, self.group, moved, self.flat.colour(material, self.at),
+                           self.limit if clip else "")
         if clip and self.outline is not None and len(moved) == 1:
             low, high = self.outline.min(0) + 0.03, self.outline.max(0) - 0.03
             if (moved[0].min(0) < low).any() or (moved[0].max(0) > high).any():
@@ -70,8 +86,12 @@ class Print:
         at = self.spot((left, base))
         self.things.append(self.kit.text(f"text-{self.count}", string, self.side, at, height,
                                          self.level(layer), material, font,
-                                         **{"align": "left", "width": width, "detail": 4,
+                                         **{"align": "left", "width": width, "detail": 6,
                                             "depth": self.depth, **more}))
+        shape = self.things[-1]
+        flat, _ = self.kit.flat(self.kit.points(shape), "z")
+        draw = self.flat.relief if self.depth else self.flat.fill
+        draw(self.side, self.group, drawing.borders(shape.data, flat), self.flat.colour(material))
 
     def sandisk(self, left, base, scale, material="white", field=None, layer=2, thick=0.0):
         """The word SanDisk, and with `field` (the colour behind it) the sign after it.  Drawn at
@@ -106,6 +126,8 @@ class Print:
             self.shape([pixels(ray)], field, layer + 1, False)
         self.shape([pixels([(612, 215), (735, 215), (640, 730), (130, 730), (152, 632), (560, 624)])],
                    material, layer, False)
+        self.shape(ol.stroke(spot([(25.70, -6.2), (24.74, -0.74), (19.5, -0.62)]), 0.17 * scale[1]), field,
+                   layer + 2, False)
         self.registered(left + 26.6 * scale[0], base - 6.1 * scale[1], 0.55 * scale[1], material, layer)
 
     def registered(self, x, y, radius, material="white", layer=2):
@@ -138,6 +160,20 @@ class Label(Print):
         self.outline = ol.rect(*at, *size, radius, 10)
         self.things = [kit.prism("label", self.outline, "z", level - 0.03, self.top, material,
                                  round_high=0.03)]
+        self.group = "sticker" if material == "tag" else "label"
+        self.limit = f'clip-path="url(#{self.flat.clip(self.group + "-edge", self.outline)})"'
+        colour = self.flat.colour(material, at)
+        edge = finish.of(kit.material(material))["colour"]
+        self.flat.fill("front", self.group, [self.outline], colour,
+                       f'stroke="{drawing.tone(edge, 0.6)}" stroke-width="0.6"')
+
+    def mono(self, string, left, base, height, pitch, material, font="RobotoSlab_Regular.ttf", **more):
+        """Typewriter lettering: every letter in the middle of a step of the same width."""
+        for index, letter in enumerate(string):
+            if letter != " ":
+                wide = {"-": 0.62, "1": 0.62, "I": 0.62}.get(letter, 0.80) * pitch
+                self.text(letter, left + (index + 0.5) * pitch, base, height, wide, material, font, 1,
+                          align="centre", **more)
 
     def done(self, name="label", **more):
         """The part.  Its origin is the corner of the label: ramps count from there."""
@@ -157,6 +193,19 @@ def _soft(points, limit=38, steps=6):
             run = ol.spline(run, False, steps)
         result.append(run[:-1])
     return np.vstack(result)
+
+
+def write_drawings(kit, about, filename):
+    """The SVG files beside the model, see DRAWINGS in the modules of the cards."""
+    source = {"sd": "SD Memory Card Specification 1.01",
+              "cf": "CF+ and CompactFlash Specification 4.1"}[about["slot"]]
+    for side in about["sides"].split():
+        text = (f"{side.capitalize()} view, drawn from the outlines of the 3D model. Housing after the "
+                f"{source}; label and print measured on photographs. Legends are outlines. {about['note']}")
+        name = filename.stem + ("-back" if side == "back" else "") + ".svg"
+        kit.drawing.write(filename.with_name(name), side,
+                          about["title"] + (", back" if side == "back" else ""), text, about["slot"])
+        print(f"  {filename.with_name(name)}")
 
 
 # ------------------------------------------------------------------------- SD
@@ -193,6 +242,7 @@ def sd_card(kit, plastic, recess, grip, slider="#9a9a96", pads=None, windows=Non
     body = kit.prism("housing", wide, "z", 0.7, 2.1, plastic, round_low=0.12, round_high=0.22,
                      steps=5)
     kit.union(body, kit.prism("back", slim, "z", 0.0, 1.2, plastic, round_low=0.28, steps=5))
+    drawing_of(kit).sd(wide, slim, plastic, recess, grip, slider, pads, windows, nick)
     # notch on the right, room for the slider on the left
     kit.cut(body, kit.prism("notch", ol.rect(23.25, 10, 5, 1.5, 0.12), "z", -1, 5, plastic))
     kit.cut(body, kit.prism("slot", ol.rect(-4, 7.8, 4.75, 6.7, 0.12), "z", -1, 5, plastic))
@@ -310,6 +360,7 @@ class CF:
             kit.union(fold, self.box("strap", strap, (clips[side][0] + 0.01, clips[side][1] - 0.01),
                                      (self.THICK - 0.3, self.THICK + 0.04), "plate"))
             metal.append(fold)
+        drawing_of(kit).cf(self, plate, (5.1, self.WIDTH - 5.1))
         self.pin_holes(body)
         return [body, *metal]
 

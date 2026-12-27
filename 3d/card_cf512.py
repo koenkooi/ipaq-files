@@ -14,7 +14,9 @@ REQUIRED = ("card", "label", "contacts")
 VIEWS = {"flat": {"table": (-24, 48)}, "flat-back": {"table": (24, 48), "face": "down"},
          "close": {"from": (-30, 35), "at": (12, 32, 3.3), "width": 22},
          "pins": {"from": (62, 14), "at": (36.4, 30, 1.6), "width": 22}}
-WIDE = "Verdana Bold.ttf"
+WIDE = "OpenSans_Bold.ttf"
+DRAWINGS = {"slot": "cf", "title": "Integral CompactFlash card, 512 MB", "sides": "front",
+            "note": "The pins are at the right."}
 
 
 def build(kit):
@@ -35,8 +37,8 @@ def build(kit):
     label.text("512", 23.2, 5.5, 3.72, 4.95, "white-print", "RobotoCondensed_Regular.ttf")
     label.text("MB", 28.7, 5.55, 1.5, 2.2, "white-print", "RobotoCondensed_Regular.ttf")
     label.shape([[(2.6, 1.5), (4.35, 2.62), (2.6, 3.75)]], "white-print")
-    label.text("compact", 2.5, 10.4, 3.62, 18.1, "white-print", "Trebuchet MS.ttf", weight=0.03)
-    label.text("flash", 13.3, 18.95, 6.35, 17.0, "white-print", "Trebuchet MS.ttf", weight=0.06)
+    label.text("compact", 2.5, 10.4, 3.62, 18.1, "white-print", "PT_Sans_Web_Regular.ttf", weight=0.05)
+    label.text("flash", 13.3, 18.95, 6.35, 17.0, "white-print", "PT_Sans_Web_Regular.ttf", weight=0.10)
     label.shape([ol.pill(13.05, 21.95, 20.5, 2.5)], "white-print")
     label.text("MEMORY CARD", 3.85, 22.6, 1.32, 18.6, "moss", WIDE)
     # the maker's sign: a ball, and an ellipse that makes room for it

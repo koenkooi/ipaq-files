@@ -75,6 +75,41 @@
       "requires": ["slot:cf"],
       "occupies": ["slot:cf"],
       "provides": []
+    },
+    "sandisk-cf-256mb": {
+      "name": "SanDisk CompactFlash 256 MB memory card",
+      "drawing": "accesoires/sandisk-cf-256mb/sandisk-cf-256mb.svg",
+      "requires": ["slot:cf"],
+      "occupies": ["slot:cf"],
+      "provides": []
+    },
+    "integral-cf-512mb": {
+      "name": "Integral CompactFlash 512 MB memory card",
+      "drawing": "accesoires/integral-cf-512mb/integral-cf-512mb.svg",
+      "requires": ["slot:cf"],
+      "occupies": ["slot:cf"],
+      "provides": []
+    },
+    "sandisk-sd-2gb": {
+      "name": "SanDisk SD 2 GB memory card",
+      "drawing": "accesoires/sandisk-sd-2gb/sandisk-sd-2gb.svg",
+      "requires": ["slot:sd"],
+      "occupies": ["slot:sd"],
+      "provides": []
+    },
+    "sandisk-ultra-sd-8gb": {
+      "name": "SanDisk Ultra SDHC 8 GB memory card",
+      "drawing": "accesoires/sandisk-ultra-sd-8gb/sandisk-ultra-sd-8gb.svg",
+      "requires": ["slot:sd"],
+      "occupies": ["slot:sd"],
+      "provides": []
+    },
+    "sdxc-64gb": {
+      "name": "SDXC 64 GB with a second row of contacts (UHS-II) memory card",
+      "drawing": "accesoires/sdxc-64gb/sdxc-64gb.svg",
+      "requires": ["slot:sd"],
+      "occupies": ["slot:sd"],
+      "provides": []
     }
   }
 }

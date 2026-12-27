@@ -13,6 +13,8 @@ OUTPUT = "accesoires/sdxc-64gb/sdxc-64gb.glb"
 REQUIRED = ("card", "label", "contacts", "lock")
 VIEWS = {"flat": {"table": (-24, 48)}, "flat-back": {"table": (24, 48), "face": "down"},
          "contacts": {"from": (200, 38), "at": (13, 6, 0), "width": 24}}
+DRAWINGS = {"slot": "sd", "title": "SDXC card, 64 GB, with a second row of contacts", "sides": "front back",
+            "note": "The front was not photographed and is plain; the numbers are zeros."}
 
 
 def ring(centre, radius, width, opening):
@@ -49,5 +51,5 @@ def build(kit):
     cards.inks(kit, paper="#2a2b2d", mark="#c9c8c0")
     label = cards.Label(kit, (1.95, 3.75), (20.1, 25.5), floor, 1.5, 0.08)
     label.shape([[(1.05, 9.35), (2.0, 9.35), (1.52, 10.2)]], "mark")
-    label.text("LOCK", 1.08, 10.75, 0.86, 3.0, "mark", "Avenir Next.ttc", turn=-90, weight=-0.03)
+    label.text("LOCK", 1.08, 10.75, 0.86, 3.0, "mark", "Muli_Regular.ttf", turn=-90)
     label.done()

@@ -13,7 +13,9 @@ VIEWS = {"flat": {"table": (-24, 48)}, "flat-back": {"table": (24, 48), "face": 
          "bare": {"side": "front", "clips": {"sticker-off": 1}},
          "close": {"from": (-30, 35), "at": (6, 8, 2.1), "width": 16},
          "contacts": {"from": (205, 30), "at": (13, 5, 0), "width": 22}}
-BOLD = "Avenir Next.ttc"
+BOLD = "Muli_Regular.ttf"
+DRAWINGS = {"slot": "sd", "title": "SanDisk SD card, 2 GB", "sides": "front back",
+            "note": "The part numbers are zeros."}
 
 
 def build(kit):
@@ -44,8 +46,8 @@ def build(kit):
     label.shape([[*wave, (20.5, 5.2), (-1, 5.2)]], "sky")
     label.sandisk(1.6, 3.85, (0.585, 0.455), "white-print", "red")
     label.shape([[(1.05, 9.7), (2.05, 9.7), (1.55, 10.55)]], "white-print")
-    label.text("2.0", 1.6, 19.5, 5.7, 9.35, "white-print", BOLD)
-    label.text("GB", 11.35, 19.45, 2.5, 4.55, "white-print", BOLD)
+    label.text("2.0", 1.6, 19.5, 5.7, 9.35, "white-print", BOLD, weight=0.27)
+    label.text("GB", 11.35, 19.45, 2.5, 4.55, "white-print", BOLD, weight=0.11)
     label.sd_logo(1.6, 24.55, 2.95, "white-print")
     label.text("TM", 10.1, 24.5, 0.5, None, "white-print", "helvetica-bold")
     label.done()
@@ -53,8 +55,7 @@ def build(kit):
     kit.material("tag", like="white", colour="#f1ead6", roughness=0.62, grain=(0.10, 0.0018))
     kit.material("ribbon", like="ink", colour="#2a2724", roughness=0.7)
     tag = cards.Label(kit, (4.82, 8.85), (12.75, 11.45), label.level(4), 1.3, 0.10, "tag")
-    for string, left, base, width in (("OMAP-L137", 0.5, 4.45, 9.7), ("SD CARD", 1.25, 6.8, 8.45),
-                                      ("000000-00A", 0.4, 9.15, 10.85)):
-        tag.text(string, left, base, 1.62, width, "ribbon", "Courier New Bold.ttf", 1, weight=0.03)
+    for string, left, base in (("OMAP-L137", 0.4, 4.45), ("SD CARD", 1.15, 6.8), ("000000-00A", 0.3, 9.15)):
+        tag.mono(string, left, base, 1.62, 1.1, "ribbon")
     tag.done("sticker")
     kit.clip("sticker-off", {"sticker": [(0, {"scale": 1}), (0.05, {"scale": 0})]}, step=True)

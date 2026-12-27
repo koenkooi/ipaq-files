@@ -14,7 +14,9 @@ REQUIRED = ("card", "label", "contacts", "lock")
 VIEWS = {"flat": {"table": (-24, 48)}, "flat-back": {"table": (24, 48), "face": "down"},
          "close": {"from": (-30, 35), "at": (8, 11, 2.1), "width": 18},
          "contacts": {"from": (205, 30), "at": (13, 5, 0), "width": 22}}
-BOLD = "Avenir Next.ttc"
+BOLD = "Muli_Regular.ttf"
+DRAWINGS = {"slot": "sd", "title": "SanDisk Ultra SDHC card, 8 GB", "sides": "front back",
+            "note": "The back was not photographed and is plain."}
 
 
 def build(kit):
@@ -27,8 +29,8 @@ def build(kit):
     label.shape([ol.rect(-1, -1, 23, 7.15)], "red")
     label.text("SanDisk", 1.0, 2.4, 1.18, 6.4, "white-print", "OpenSans_Italic.ttf", weight=-0.012)
     label.text("Ultra", 0.98, 5.5, 2.72, 9.2, "white-print", "Roboto_BoldItalic.ttf", weight=0.03)
-    label.text("15MB/s", 0.98, 8.72, 1.5, 6.0, "white-print", BOLD)
-    label.text("*", 7.05, 8.85, 1.5, 0.62, "white-print", BOLD)
+    label.text("15MB/s", 0.98, 8.72, 1.5, 6.0, "white-print", BOLD, weight=0.055)
+    label.text("*", 7.05, 8.85, 1.5, 0.62, "white-print", BOLD, weight=0.04)
     # speed class: 4 in an open ring
     middle = np.array((10.64, 8.64))
     turn = np.radians(np.linspace(38, 322, 60))
@@ -42,9 +44,9 @@ def build(kit):
                        (16.3, 9.17, 0.16, 0.98), (16.3, 9.17, 2.3, 0.16), (16.3, 9.99, 2.3, 0.16)):
         label.shape([ol.rect(x, y, w, h)], "paper", 2, False)
     label.shape([[(1.05, 9.35), (2.0, 9.35), (1.52, 10.2)]], "white-print")
-    label.text("LOCK", 1.08, 10.75, 0.86, 3.0, "white-print", BOLD, turn=-90, weight=-0.03)
-    label.text("8", 11.1, 14.9, 3.72, 3.3, "white-print", BOLD)
-    label.text("GB", 14.65, 14.86, 1.98, 4.3, "white-print", "Avenir.ttc")
+    label.text("LOCK", 1.08, 10.75, 0.86, 3.0, "white-print", BOLD, turn=-90)
+    label.text("8", 11.1, 14.9, 3.72, 3.3, "white-print", "OpenSans_Bold.ttf", weight=0.05)
+    label.text("GB", 14.65, 14.86, 1.98, 4.3, "white-print", BOLD, weight=0.02)
     label.sandisk(4.65, 18.65, (0.725, 0.455), "red-print", None, 1, 0.05)
     label.shape([ol.rect(0.85, 19.8, 18.1, 4.9, 0.55, 8)], "blank", 1)
     label.shape([ol.rect(1.55, 24.08, 16.75, 0.11)], "line")

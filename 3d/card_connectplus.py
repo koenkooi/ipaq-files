@@ -15,7 +15,7 @@ VIEWS = {"flat": {"table": (-24, 48)}, "flat-back": {"table": (24, 48), "face": 
          "close": {"from": (-30, 35), "at": (12, 27, 3.3), "width": 30},
          "cap": {"from": (28, 32), "at": (32, 14, 4.5), "width": 34},
          "pins": {"table": (28, 20), "at": (30, 59, 1.6), "width": 24}}
-NARROW, BOLD, THIN = "RobotoCondensed_Bold.ttf", "Avenir Next.ttc", "DidactGothic_Regular.ttf"
+NARROW, BOLD, THIN = "RobotoCondensed_Bold.ttf", "Muli_Regular.ttf", "DidactGothic_Regular.ttf"
 
 
 def cap_outline(grow=0.0, top=0.0):
@@ -77,10 +77,10 @@ def build(kit):
     for y in (9.85, 10.45):                     # speed lines through the letters
         label.shape([ol.rect(8.0, y, 14.4, 0.15)], "paper", 3)
         label.shape([ol.rect(21.2, y - 0.3, 2.2, 0.14)], "white-print", 3)
-    label.text("Plus", 23.9, 11.2, 3.3, 8.9, "white-print", "Brush Script.ttf", 4, turn=7)
+    label.text("Plus", 23.9, 11.2, 3.3, 8.9, "white-print", "KaushanScript_Regular.ttf", 4, turn=7)
     label.shape([ol.rect(5.45, 11.85, 27.0, 0.17)], "white-print")
     label.text("Low Power", 5.55, 14.7, 1.75, 11.8, "white-print", THIN, weight=0.02)
-    label.text("Wi-Fi Card", 18.05, 14.7, 1.8, 14.4, "white-print", BOLD)
+    label.text("Wi-Fi Card", 18.05, 14.7, 1.8, 14.4, "white-print", BOLD, weight=0.08)
     label.shape([ol.rect(9.85, 18.35, 18.55, 6.5, 0.85, 8)], "leaf", 1)
     label.shape([ol.rect(10.2, 18.7, 17.85, 5.8, 0.6, 8), ol.rect(10.33, 18.83, 17.59, 5.54, 0.48, 8)],
                 "white-print", 2)

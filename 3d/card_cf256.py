@@ -12,6 +12,8 @@ REQUIRED = ("card", "label", "contacts")
 VIEWS = {"flat": {"table": (-24, 48)}, "flat-back": {"table": (24, 48), "face": "down"},
          "close": {"from": (-30, 35), "at": (12, 8, 3.3), "width": 20},
          "pins": {"from": (-14, 62), "at": (30, 0, 1.6), "width": 26}}
+DRAWINGS = {"slot": "cf", "title": "SanDisk CompactFlash card, 256 MB", "sides": "front",
+            "note": "The pins are at the top."}
 
 
 def build(kit):
@@ -25,9 +27,10 @@ def build(kit):
                       (37.4, 20.6), (39.4, 19.8)], False, 10)
     label.shape([[*wave, (39.4, 10.25), (-1.8, 10.25)]], "sky")
     label.sandisk(2.05, 7.7, (1.176, 0.85), "white-print", "red")
-    label.text("256", 1.82, 27.2, 7.18, 15.7, "white-print", "Avenir Next Condensed.ttc")
-    label.text("MB", 18.0, 27.16, 2.34, 5.4, "white-print", "Avenir Next Condensed.ttc", weight=0.04)
-    label.text("CompactFlash", 1.76, 30.26, 1.87, 18.5, "white-print", "Avenir Next Condensed.ttc",
-               weight=0.03)
+    label.text("256", 1.82, 27.2, 7.18, 15.7, "white-print", "Muli_Regular.ttf", weight=0.29)
+    label.shape([ol.circle(13.6, 23.05, 0.3, 24)], "white-print", 2)      # closes a nick in the 6
+    label.text("MB", 18.0, 27.16, 2.34, 5.4, "white-print", "Muli_Regular.ttf", weight=0.09)
+    label.text("CompactFlash", 1.76, 30.26, 1.87, 18.5, "white-print", "Muli_Regular.ttf",
+               weight=0.08)
     label.registered(21.1, 28.75, 0.55, "white-print")
     label.done()

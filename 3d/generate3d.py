@@ -76,6 +76,8 @@ def arguments(argv):
     parser.add_argument("--fonts", type=Path, help="directory with the fonts")
     parser.add_argument("--bake", type=int, nargs="?", const=4096, default=0, metavar="PIXELS",
                         help="bake the surfaces into textures of this size, default 4096")
+    parser.add_argument("--drawing", action="store_true",
+                        help="only write the flat SVG drawings of the memory cards")
     parser.add_argument("--from-glb", action="store_true",
                         help="render the GLB, not the master scene")
     parser.add_argument("--render", action="store_true", help="also write the preview pictures")
@@ -151,6 +153,11 @@ def inside(options):
             start = time.time()
             model = kit.Kit(module.NAME, module.SIZE, (module.__doc__ or "").split("\n")[0])
             module.build(model)
+            if options.drawing:
+                if hasattr(module, "DRAWINGS"):
+                    cards = importlib.import_module("cards")
+                    cards.write_drawings(model, module.DRAWINGS, filename)
+                continue
             info = model.save(filename, options.bake, master(options, module_name))
             found += [f"{name}: {text}" for text in glb.problems(filename, module.REQUIRED)]
             print(f"{name}: {info['triangles']} triangles, {info['bytes'] / 1e6:.2f} MB, "
