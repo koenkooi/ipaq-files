@@ -1,0 +1,5 @@
+# scenes with the full materials, written by 3d/generate3d.py
+/masters/
+__pycache__/
+# pictures of the 3D models, written by 3d/generate3d.py --render
+preview-3d-*.png
