@@ -36,7 +36,10 @@ sys.dont_write_bytecode = True
 import glb  # noqa: E402
 
 # model name on the command line: device module
-MODELS = {"sl-5500": "collie", "h2200": "h2210", "hx2700": "hx2790"}
+MODELS = {"sl-5500": "collie", "h2200": "h2210", "hx2700": "hx2790",
+          "sandisk-connectplus": "card_connectplus", "sandisk-cf-256mb": "card_cf256",
+          "integral-cf-512mb": "card_cf512", "sandisk-sd-2gb": "card_sd2",
+          "sandisk-ultra-sd-8gb": "card_sd8", "sdxc-64gb": "card_sdxc"}
 EXAMPLES = {"sample": "sample"}
 BLENDER = ("blender", "/Applications/Blender.app/Contents/MacOS/Blender")
 
@@ -73,6 +76,8 @@ def arguments(argv):
     parser.add_argument("--fonts", type=Path, help="directory with the fonts")
     parser.add_argument("--bake", type=int, nargs="?", const=4096, default=0, metavar="PIXELS",
                         help="bake the surfaces into textures of this size, default 4096")
+    parser.add_argument("--drawing", action="store_true",
+                        help="only write the flat SVG drawings of the memory cards")
     parser.add_argument("--from-glb", action="store_true",
                         help="render the GLB, not the master scene")
     parser.add_argument("--render", action="store_true", help="also write the preview pictures")
@@ -148,6 +153,11 @@ def inside(options):
             start = time.time()
             model = kit.Kit(module.NAME, module.SIZE, (module.__doc__ or "").split("\n")[0])
             module.build(model)
+            if options.drawing:
+                if hasattr(module, "DRAWINGS"):
+                    cards = importlib.import_module("cards")
+                    cards.write_drawings(model, module.DRAWINGS, filename)
+                continue
             info = model.save(filename, options.bake, master(options, module_name))
             found += [f"{name}: {text}" for text in glb.problems(filename, module.REQUIRED)]
             print(f"{name}: {info['triangles']} triangles, {info['bytes'] / 1e6:.2f} MB, "

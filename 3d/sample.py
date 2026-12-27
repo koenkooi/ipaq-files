@@ -13,7 +13,7 @@ import outline as ol
 NAME = "sample"
 SIZE = (60.0, 90.0, 14.0)
 OUTPUT = "sample/sample.glb"        # below the output directory
-REQUIRED = ("body", "window", "slider", "button-home", "led-power", "led-power-lit", "stylus",
+REQUIRED = ("screen", "body", "window", "slider", "button-home", "led-power", "led-power-lit", "stylus",
             "button-record", "battery-door", "cover")
 VIEWS = {"open": {"from": (35, 20), "clips": {"slider-open": 1, "stylus-out": 0.4,
                                               "led-power-blink": 0}},

@@ -1,6 +1,6 @@
 # iPAQ and Zaurus SVG frames
 
-Photo-based SVG frames for placing screenshots in HP iPAQ and Sharp Zaurus devices, with [3D models](#3d-models) of three of them. Device SVGs mark the display with `rect#screen`. The SVGs are self-contained and can be used as compositing layers or interactive targets in a simulator.
+Photo-based SVG frames for placing screenshots in HP iPAQ and Sharp Zaurus devices, with [3D models](#3d-models) of three of them and of six memory cards. Device SVGs mark the display with `rect#screen`. The SVGs are self-contained and can be used as compositing layers or interactive targets in a simulator.
 
 Previews use a consistent approximate physical scale. Click a preview to open its SVG.
 
@@ -75,7 +75,7 @@ Accessory LED IDs, where present, are `led-power` and `led-active` on the Buffal
 
 ## Accessories
 
-The SVGs in `accesoires/` include CF cards, two iPAQ expansion sleeves, the HP Photosmart camera and an h2200 thumb keyboard. Accessory drawings have transparent backgrounds for compositing.
+The SVGs in `accesoires/` include CF and SD cards, two iPAQ expansion sleeves, the HP Photosmart camera and an h2200 thumb keyboard. Accessory drawings have transparent backgrounds for compositing. The label of the 256 MB card reads upright with the pins at the top, that of the 512 MB card with the pins at the right; the SD cards also have a drawing of the back.
 
 <table>
 <thead><tr><th>Accessory</th><th>Preview</th><th>Interface</th></tr></thead>
@@ -83,6 +83,11 @@ The SVGs in `accesoires/` include CF cards, two iPAQ expansion sleeves, the HP P
 <tr valign="top"><td><a href="accesoires/buffalo-wli-cf-s11g/buffalo-wli-cf-s11g.svg">Buffalo AirStation WLI-CF-S11G</a></td><td><img src="accesoires/buffalo-wli-cf-s11g/preview.png" width="69" alt="Buffalo CF card"></td><td>CompactFlash</td></tr>
 <tr valign="top"><td><a href="accesoires/asus-wl110/asus-wl110.svg">ASUS SpaceLink WL-110</a></td><td><img src="accesoires/asus-wl110/preview.png" width="69" alt="ASUS CF card"></td><td>CompactFlash</td></tr>
 <tr valign="top"><td><a href="accesoires/sandisk-connectplus/sandisk-connectplus.svg">SanDisk ConnectPlus 128 MB</a></td><td><img src="accesoires/sandisk-connectplus/preview.png" width="73" alt="SanDisk CF card"></td><td>CompactFlash</td></tr>
+<tr valign="top"><td><a href="accesoires/sandisk-cf-256mb/sandisk-cf-256mb.svg">SanDisk CompactFlash 256 MB</a></td><td><img src="accesoires/sandisk-cf-256mb/preview.png" width="66" alt="SanDisk CompactFlash 256 MB"></td><td>CompactFlash</td></tr>
+<tr valign="top"><td><a href="accesoires/integral-cf-512mb/integral-cf-512mb.svg">Integral CompactFlash 512 MB</a></td><td><img src="accesoires/integral-cf-512mb/preview.png" width="56" alt="Integral CompactFlash 512 MB"></td><td>CompactFlash</td></tr>
+<tr valign="top"><td><a href="accesoires/sandisk-sd-2gb/sandisk-sd-2gb.svg">SanDisk SD 2 GB</a></td><td><img src="accesoires/sandisk-sd-2gb/preview.png" width="38" alt="SanDisk SD 2 GB"> <a href="accesoires/sandisk-sd-2gb/sandisk-sd-2gb-back.svg"><img src="accesoires/sandisk-sd-2gb/preview-back.png" width="38" alt="SanDisk SD 2 GB, back"></a></td><td>SD</td></tr>
+<tr valign="top"><td><a href="accesoires/sandisk-ultra-sd-8gb/sandisk-ultra-sd-8gb.svg">SanDisk Ultra SDHC 8 GB</a></td><td><img src="accesoires/sandisk-ultra-sd-8gb/preview.png" width="38" alt="SanDisk Ultra SDHC 8 GB"> <a href="accesoires/sandisk-ultra-sd-8gb/sandisk-ultra-sd-8gb-back.svg"><img src="accesoires/sandisk-ultra-sd-8gb/preview-back.png" width="38" alt="SanDisk Ultra SDHC 8 GB, back"></a></td><td>SD</td></tr>
+<tr valign="top"><td><a href="accesoires/sdxc-64gb/sdxc-64gb.svg">SDXC 64 GB with a second row of contacts (UHS-II)</a></td><td><img src="accesoires/sdxc-64gb/preview.png" width="38" alt="SDXC 64 GB with a second row of contacts (UHS-II)"> <a href="accesoires/sdxc-64gb/sdxc-64gb-back.svg"><img src="accesoires/sdxc-64gb/preview-back.png" width="38" alt="SDXC 64 GB with a second row of contacts (UHS-II), back"></a></td><td>SD</td></tr>
 <tr valign="top"><td><a href="accesoires/navman-gps-sleeve/navman-gps-sleeve.svg">Navman SE GPS sleeve</a></td><td><img src="accesoires/navman-gps-sleeve/preview.png" width="136" alt="Navman sleeve on an h3900"></td><td>iPAQ expansion sleeve; side CF slot</td></tr>
 <tr valign="top"><td><a href="accesoires/ipaq-keyboard-sleeve/ipaq-keyboard-sleeve.svg">iPAQ keyboard sleeve</a></td><td><img src="accesoires/ipaq-keyboard-sleeve/preview.png" width="136" alt="Keyboard sleeve on an h5550"></td><td>iPAQ expansion sleeve</td></tr>
 <tr valign="top"><td><a href="accesoires/hp-photosmart-camera/hp-photosmart-camera.svg">HP Photosmart Mobile Camera</a></td><td><img src="accesoires/hp-photosmart-camera/preview.png" width="90" alt="HP Photosmart Mobile Camera"></td><td>SDIO</td></tr>
@@ -121,13 +126,19 @@ The Photosmart camera has front, away-facing, elevated and animated swivel drawi
 
 ## 3D models
 
-Three devices are also available as GLB files, for web pages, 3D programs and rendered pictures. Shapes and places were measured from photographs. The models are made for looking at, not for 3D printing.
+Three devices and six cards are also available as GLB files, for web pages, 3D programs and rendered pictures. Shapes and places were measured from photographs. The models are made for looking at, not for 3D printing.
 
 | Device | File | Size | What moves |
 |---|---|---|---|
 | iPAQ h2210 (h2200 series) | [`h2200/ipaq-h2200.glb`](h2200/ipaq-h2200.glb) | 11.2 MB | buttons, joystick, stylus, card slot cover, battery |
 | iPAQ hx2790 (hx2700 series) | [`hx2700/hx2700.glb`](hx2700/hx2700.glb) | 12.9 MB | buttons, flip cover, stylus, card covers, battery |
 | Zaurus SL-5500 (Collie), German keyboard | [`sl-5500/sl-5500.glb`](sl-5500/sl-5500.glb) | 14.7 MB | buttons, keys, keyboard slider, flip cover, stylus, connector door, battery |
+| SanDisk ConnectPlus 128 MB | [`accesoires/sandisk-connectplus/sandisk-connectplus.glb`](accesoires/sandisk-connectplus/sandisk-connectplus.glb) | 3.3 MB | |
+| SanDisk CompactFlash 256 MB | [`accesoires/sandisk-cf-256mb/sandisk-cf-256mb.glb`](accesoires/sandisk-cf-256mb/sandisk-cf-256mb.glb) | 1.8 MB | |
+| Integral CompactFlash 512 MB | [`accesoires/integral-cf-512mb/integral-cf-512mb.glb`](accesoires/integral-cf-512mb/integral-cf-512mb.glb) | 2.2 MB | |
+| SanDisk SD 2 GB | [`accesoires/sandisk-sd-2gb/sandisk-sd-2gb.glb`](accesoires/sandisk-sd-2gb/sandisk-sd-2gb.glb) | 1.8 MB | lock, sticker |
+| SanDisk Ultra SDHC 8 GB | [`accesoires/sandisk-ultra-sd-8gb/sandisk-ultra-sd-8gb.glb`](accesoires/sandisk-ultra-sd-8gb/sandisk-ultra-sd-8gb.glb) | 1.4 MB | lock |
+| SDXC 64 GB | [`accesoires/sdxc-64gb/sdxc-64gb.glb`](accesoires/sdxc-64gb/sdxc-64gb.glb) | 1.6 MB | lock |
 
 GitHub does not show GLB files: download one and open it in a 3D program, or [make pictures](#build-the-models) with the scripts. Those pictures have the full materials. The GLB has the same surfaces baked into textures, so fine grain in the paint is a little softer there.
 
@@ -163,7 +174,7 @@ action.play();                                  // call mixer.update(seconds) fo
 
 ### Parts and clips
 
-All models have `body`, `screen`, `window`, `stylus`, `battery` and `battery-door`. Buttons and lights use the names of the SVG drawings.
+The devices have `body`, `screen`, `window`, `stylus`, `battery` and `battery-door`. The cards have `card` and `contacts`, and a `label`; SD cards have `lock`, the 2 GB card has `sticker`, and the ConnectPlus has `cap` and `led-link`. Buttons and lights use the names of the SVG drawings.
 
 | Model | Buttons and keys | Lights | Other parts |
 |---|---|---|---|
@@ -187,6 +198,8 @@ Parts whose name ends in `-hidden` or `-inside` hold the unseen faces of a part.
 | `battery-switch-open`, `io-cover-open` | SL-5500 | Moves the battery switch; opens the door of the connector |
 | `slot-cover-out` | h2210 | Takes the cover out of the CompactFlash slot |
 | `cf-insert-out`, `sd-insert-out` | hx2790 | Takes the covers out of the card slots |
+| `lock-on` | SD cards | Slides the write protection to the locked position |
+| `sticker-off` | SanDisk SD 2 GB | Hides the sticker on the label |
 
 ### What is a guess
 
@@ -195,6 +208,7 @@ Some places are not visible, or only in small pictures, and were estimated:
 - h2210: the inside of the card slots and of the headphone jack, the latch hooks in the connector, the height of the raised Windows logo, the depth of the screws, the small print on the battery and the path of the battery door.
 - hx2790: the tint, arms and hinge of the flip cover, the inside of the connector and of the battery bay, the thickness of the card covers and the unreadable small print. Places on the ends and sides partly come from pictures of the hx2110 and hx2750, which have the same case.
 - SL-5500: the thickness (17.4 mm, with pictures between 16.7 and 18 mm), the height of the touch panel above the display, the milkiness and the two feet of the flip cover, the depth of the battery bay, of the SD notch and of the thumb recess, and the underside of the slider.
+- Cards: the housings follow the SD Memory Card Specification 1.01 and the CF+ and CompactFlash Specification 4.1. The second row of contacts of the SDXC card has no published sizes and was measured on a photograph. The backs of the CompactFlash cards and of the Ultra card, and the front of the SDXC card, were not photographed and are plain. The size of the ConnectPlus cap is estimated from photographs.
 
 Serial, part and approval numbers are zeros, bar codes hold no data and the licence sticker of the hx2790 has lines instead of text.
 
@@ -207,6 +221,7 @@ python3 3d/generate3d.py --list
 python3 3d/generate3d.py all --bake --render        # GLB files with textures, and pictures of all sides
 python3 3d/generate3d.py sl-5500 --output-dir out   # quick, without textures
 python3 3d/generate3d.py h2200 --no-build --render --views front --screen screenshot.png
+python3 3d/generate3d.py sandisk-sd-2gb --drawing   # only the flat SVG drawings of a memory card
 python3 3d/generate3d.py all --check                # size, parts, clips and textures; needs no Blender
 python3 3d/test_3d.py
 ```
@@ -215,7 +230,7 @@ When only clips change, no new textures are needed: build without `--bake` and t
 
 Without `--bake`, two builds give the same bytes. With `--bake`, the textures differ slightly from run to run. The scenes with the full materials are written to `masters/` and the pictures to `preview-3d-*.png` beside each model; neither is part of the repository.
 
-`3d/collie.py`, `3d/h2210.py` and `3d/hx2790.py` describe the devices, `3d/kit.py` explains the coordinates, and `3d/sample.py` is a small example to start a new device from. `3d/compare.py` puts a model beside a photograph, seen from the same place and in the same light, and measures the difference in mm.
+`3d/collie.py`, `3d/h2210.py` and `3d/hx2790.py` describe the devices, `3d/cards.py` and `3d/card_*.py` the memory cards, `3d/kit.py` explains the coordinates, and `3d/sample.py` is a small example to start a new device from. `3d/compare.py` puts a model beside a photograph, seen from the same place and in the same light, and measures the difference in mm.
 
 ## Generate and validate
 
@@ -234,6 +249,8 @@ python3 -m unittest -v test_generate
 ```
 
 `--output-dir` preserves the repository's directory structure. `--output FILE.svg` writes one selected view to an exact path. `--check` compares generated SVGs with the files on disk without changing them. The generator validates each output before writing.
+
+The drawings of the memory cards, except the ConnectPlus, come from the outlines of the 3D models and are written by `3d/generate3d.py --drawing`, not by `generate.py`.
 
 Previews are PNG files and are not regenerated by `generate.py`. To render an SVG with [librsvg](https://gitlab.gnome.org/GNOME/librsvg), use `rsvg-convert`.
 
@@ -263,4 +280,4 @@ The [3D models](#3d-models) use more pictures, for measuring only:
 
 Third-party reference photographs are not included in this repository. Device names and marks identify the depicted products.
 
-The SVG drawings, the 3D models and the previews are licensed under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). The scripts are licensed under [GPL-2.0-or-later](LICENSES/GPL-2.0-or-later.txt). Font-derived outlines use Comfortaa, Didact Gothic, Liberation Sans, Mukta, Open Sans, Noto Sans CJK JP, Noto Sans SC and Roboto under their respective font licences; see `REUSE.toml`.
+The SVG drawings, the 3D models and the previews are licensed under [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt). The scripts are licensed under [GPL-2.0-or-later](LICENSES/GPL-2.0-or-later.txt). Font-derived outlines use Comfortaa, Didact Gothic, Kaushan Script, Liberation Sans, Muli, Mukta, Open Sans, Noto Sans CJK JP, Noto Sans SC, PT Sans, Roboto and STIX under their respective font licences; see `REUSE.toml`.

@@ -14,6 +14,9 @@ the same nodes into the textures of the GLB, so both show the same surface.
     flakes      (size mm, tilt, brightness): metal flakes in paint; tilt 0.1 is satin,
                 0.25 sparkles; brightness 0.1 is a change of 10 %
     speckle     (size mm, light colour, dark colour, amount): two-tone sprinkle
+    ramp        (axis, [(mm, colour), ...]): the colour changes along the device axis "x" or "y",
+                counted from the origin of the part.  `colour` is then what flat previews show
+    weave       (size mm, colour, amount): faint bands along x and y in another tone
     wear        0.0 to 0.3: slow change of the roughness, as from handling
     specular    strength of the mirror reflection of plastic, 0..1; 0.5 is normal plastic.  Only
                 in the Cycles pictures: the GLB has one material for all opaque parts
@@ -250,6 +253,31 @@ def build(material, unit=1.0, output="surface", texel=0.0, seam=8.0):
         normal = bump.outputs[0]
 
     base, rough = colour, roughness
+    if finish.get("ramp") or finish.get("weave"):
+        where = t.node("SeparateXYZ")
+        t.put(where.inputs[0], place)
+    if finish.get("ramp"):
+        axis, stops = finish["ramp"]
+        first, last = stops[0][0], stops[-1][0]
+        along = t.math("MULTIPLY", where.outputs[{"x": 0, "y": 2}[axis]],
+                       {"x": 1.0, "y": -1.0}[axis] / unit)
+        ramp = t.node("ValToRGB")
+        t.put(ramp.inputs[0], t.math("DIVIDE", t.math("SUBTRACT", along, first), last - first))
+        for index, (at, tone) in enumerate(stops):
+            spot = (at - first) / (last - first)
+            stop = ramp.color_ramp.elements[index] if index < 2 else \
+                ramp.color_ramp.elements.new(spot)
+            stop.position, stop.color = spot, (*linear(tone), 1.0)
+        base = ramp.outputs[0]
+    if finish.get("weave"):
+        size, tone, amount = finish["weave"]
+        for stretch in ((0.04, 1.0, 1.0), (1.0, 1.0, 0.04)):
+            band = t.noise(t.vector("MULTIPLY", place, stretch), size * unit, 1.0)
+            part = t.node("MapRange")
+            t.put(part.inputs["Value"], band)
+            part.inputs["From Max"].default_value = 0.9
+            part.inputs["To Max"].default_value = amount
+            base = t.mix(part.outputs[0], base, (*linear(tone), 1.0))
     if finish.get("flakes"):
         size, tilt, brightness = finish["flakes"]
         # a texture pixel holds many flakes, and what they do evens out

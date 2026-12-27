@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Koen Kooi -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="189" height="249" viewBox="0 0 252 332" id="sandisk-ultra-sd-8gb-back" data-accessory="sandisk-ultra-sd-8gb" data-requires="slot:sd" data-provides="" data-view="back" data-units-per-mm="10" role="img" aria-labelledby="title description">
+<title id="title">SanDisk Ultra SDHC card, 8 GB, back</title>
+<desc id="description">Back view, drawn from the outlines of the 3D model. Housing after the SD Memory Card Specification 1.01; label and print measured on photographs. Legends are outlines. The back was not photographed and is plain.</desc>
+<defs>
+<linearGradient id="housing" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="240" y2="320"><stop offset="0" stop-color="#4b4b4c"/><stop offset="0.25" stop-color="#18181a"/><stop offset="0.7" stop-color="#151517"/><stop offset="1" stop-color="#2a2a2c"/></linearGradient>
+<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="240" y2="110"><stop offset="0" stop-color="#c98f35"/><stop offset="0.3" stop-color="#f3cb70"/><stop offset="0.55" stop-color="#dba545"/><stop offset="0.8" stop-color="#f6d78a"/><stop offset="1" stop-color="#c88e36"/></linearGradient>
+</defs>
+<g transform="translate(6 6)">
+<g id="card-body">
+<path d="M240 145L232.5 145L232.5 78L240 78L240 10L239.81 8.05L239.24 6.17L238.31 4.44L237.07 2.93L235.56 1.69L233.83 0.76L231.95 0.19L230 0L42.07 0L41.58 0.02L41.1 0.1L40.62 0.22L40.16 0.38L39.71 0.59L39.29 0.84L38.9 1.13L38.54 1.46L1.46 38.54L1.13 38.9L0.84 39.29L0.59 39.71L0.38 40.16L0.22 40.62L0.1 41.1L0.02 41.58L0 42.07L0 100L7.5 100L7.5 115L0 115L0 310L0.19 311.95L0.76 313.83L1.69 315.56L2.93 317.07L4.44 318.31L6.17 319.24L8.05 319.81L10 320L230 320L231.95 319.81L233.83 319.24L235.56 318.31L237.07 317.07L238.31 315.56L239.24 313.83L239.81 311.95L240 310Z" fill="url(#housing)" fill-rule="evenodd" stroke="#0d0d0e" stroke-width="1.4"/>
+<path d="M232.5 5.2L232.4 4.22L232.12 3.29L231.66 2.42L231.04 1.66L230.28 1.04L229.41 0.58L228.48 0.3L227.5 0.2L42.07 0.2L41.58 0.22L41.1 0.3L40.62 0.42L40.16 0.58L39.71 0.79L39.29 1.04L38.9 1.33L38.54 1.66L8.96 31.24L8.63 31.6L8.34 31.99L8.09 32.41L7.88 32.86L7.72 33.32L7.6 33.8L7.52 34.28L7.5 34.77L7.5 314.8L7.6 315.78L7.88 316.71L8.34 317.58L8.96 318.34L9.72 318.96L10.59 319.42L11.52 319.7L12.5 319.8L227.5 319.8L228.48 319.7L229.41 319.42L230.28 318.96L231.04 318.34L231.66 317.58L232.12 316.71L232.4 315.78L232.5 314.8Z" fill="url(#housing)" fill-rule="evenodd" stroke="#808081" stroke-width="1" stroke-linejoin="round"/>
+</g>
+<g id="contacts">
+<path d="M36 15L16.5 34.5L16.5 80L36 80Z" fill="#0d1714" fill-rule="evenodd" stroke="#0d0d0e" stroke-width="0.7"/>
+<path d="M61.25 1L41.25 1L41.25 9.5L61.25 9.5Z" fill="#111113" fill-rule="evenodd"/>
+<path d="M61.25 9.5L41.25 9.5L41.25 59.5L61.25 59.5Z" fill="#0d1714" fill-rule="evenodd" stroke="#0d0d0e" stroke-width="0.7"/>
+<path d="M86.25 1L66.25 1L66.25 9.5L86.25 9.5Z" fill="#111113" fill-rule="evenodd"/>
+<path d="M86.25 9.5L66.25 9.5L66.25 59.5L86.25 59.5Z" fill="#0d1714" fill-rule="evenodd" stroke="#0d0d0e" stroke-width="0.7"/>
+<path d="M111.25 1L91.25 1L91.25 9.5L111.25 9.5Z" fill="#111113" fill-rule="evenodd"/>
+<path d="M111.25 9.5L91.25 9.5L91.25 59.5L111.25 59.5Z" fill="#0d1714" fill-rule="evenodd" stroke="#0d0d0e" stroke-width="0.7"/>
+<path d="M136.25 1L116.25 1L116.25 9.5L136.25 9.5Z" fill="#111113" fill-rule="evenodd"/>
+<path d="M136.25 9.5L116.25 9.5L116.25 59.5L136.25 59.5Z" fill="#0d1714" fill-rule="evenodd" stroke="#0d0d0e" stroke-width="0.7"/>
+<path d="M161.25 1L141.25 1L141.25 9.5L161.25 9.5Z" fill="#111113" fill-rule="evenodd"/>
+<path d="M161.25 9.5L141.25 9.5L141.25 59.5L161.25 59.5Z" fill="#0d1714" fill-rule="evenodd" stroke="#0d0d0e" stroke-width="0.7"/>
+<path d="M186.25 1L166.25 1L166.25 9.5L186.25 9.5Z" fill="#111113" fill-rule="evenodd"/>
+<path d="M186.25 9.5L166.25 9.5L166.25 59.5L186.25 59.5Z" fill="#0d1714" fill-rule="evenodd" stroke="#0d0d0e" stroke-width="0.7"/>
+<path d="M224 1L189 1L189 9.5L224 9.5Z" fill="#111113" fill-rule="evenodd"/>
+<path d="M224 9.5L189 9.5L189 59.5L224 59.5Z" fill="#0d1714" fill-rule="evenodd" stroke="#0d0d0e" stroke-width="0.7"/>
+<path d="M34.75 37.8L34.64 37.4L34.35 37.11L33.95 37L23.58 37L23.37 37.03L23.18 37.11L23.02 37.23L17.98 42.27L17.86 42.43L17.78 42.62L17.75 42.83L17.75 75.2L17.86 75.6L18.15 75.89L18.55 76L33.95 76L34.35 75.89L34.64 75.6L34.75 75.2Z" fill="url(#gold)" fill-rule="evenodd" id="contact-9"/>
+<path d="M60.75 12.7L60.59 12.1L60.15 11.66L59.55 11.5L42.95 11.5L42.35 11.66L41.91 12.1L41.75 12.7L41.75 54.8L41.91 55.4L42.35 55.84L42.95 56L59.55 56L60.15 55.84L60.59 55.4L60.75 54.8Z" fill="url(#gold)" fill-rule="evenodd" id="contact-1"/>
+<path d="M85.75 12.7L85.59 12.1L85.15 11.66L84.55 11.5L67.95 11.5L67.35 11.66L66.91 12.1L66.75 12.7L66.75 54.8L66.91 55.4L67.35 55.84L67.95 56L84.55 56L85.15 55.84L85.59 55.4L85.75 54.8Z" fill="url(#gold)" fill-rule="evenodd" id="contact-2"/>
+<path d="M110.75 12.7L110.59 12.1L110.15 11.66L109.55 11.5L92.95 11.5L92.35 11.66L91.91 12.1L91.75 12.7L91.75 54.8L91.91 55.4L92.35 55.84L92.95 56L109.55 56L110.15 55.84L110.59 55.4L110.75 54.8Z" fill="url(#gold)" fill-rule="evenodd" id="contact-3"/>
+<path d="M135.75 12.7L135.59 12.1L135.15 11.66L134.55 11.5L117.95 11.5L117.35 11.66L116.91 12.1L116.75 12.7L116.75 54.8L116.91 55.4L117.35 55.84L117.95 56L134.55 56L135.15 55.84L135.59 55.4L135.75 54.8Z" fill="url(#gold)" fill-rule="evenodd" id="contact-4"/>
+<path d="M160.75 12.7L160.59 12.1L160.15 11.66L159.55 11.5L142.95 11.5L142.35 11.66L141.91 12.1L141.75 12.7L141.75 54.8L141.91 55.4L142.35 55.84L142.95 56L159.55 56L160.15 55.84L160.59 55.4L160.75 54.8Z" fill="url(#gold)" fill-rule="evenodd" id="contact-5"/>
+<path d="M185.75 12.7L185.59 12.1L185.15 11.66L184.55 11.5L167.95 11.5L167.35 11.66L166.91 12.1L166.75 12.7L166.75 54.8L166.91 55.4L167.35 55.84L167.95 56L184.55 56L185.15 55.84L185.59 55.4L185.75 54.8Z" fill="url(#gold)" fill-rule="evenodd" id="contact-6"/>
+<path d="M207.25 12.7L207.09 12.1L206.65 11.66L206.05 11.5L190.95 11.5L190.35 11.66L189.91 12.1L189.75 12.7L189.75 54.8L189.91 55.4L190.35 55.84L190.95 56L206.05 56L206.65 55.84L207.09 55.4L207.25 54.8Z" fill="url(#gold)" fill-rule="evenodd" id="contact-7"/>
+<path d="M223.25 12.7L223.09 12.1L222.65 11.66L222.05 11.5L209.95 11.5L209.35 11.66L208.91 12.1L208.75 12.7L208.75 54.8L208.91 55.4L209.35 55.84L209.95 56L222.05 56L222.65 55.84L223.09 55.4L223.25 54.8Z" fill="url(#gold)" fill-rule="evenodd" id="contact-8"/>
+</g>
+<g id="lock">
+<path d="M240 78L232.5 78L232.5 145L240 145Z" fill="#0d0d0e" fill-rule="evenodd" fill-opacity=".55"/>
+<path d="M239.5 80.5L239.3 79.75L238.75 79.2L238 79L232 79L231.25 79.2L230.7 79.75L230.5 80.5L230.5 107L230.7 107.75L231.25 108.3L232 108.5L238 108.5L238.75 108.3L239.3 107.75L239.5 107Z" fill="#a7a69a" fill-rule="evenodd" stroke="#5c5b55" stroke-width="0.6"/>
+<path d="M239.5 87.5L232.5 87.5L232.5 89.5L239.5 89.5Z" fill="#64645c" fill-rule="evenodd"/>
+<path d="M239.5 93.5L232.5 93.5L232.5 95.5L239.5 95.5Z" fill="#64645c" fill-rule="evenodd"/>
+<path d="M239.5 99.5L232.5 99.5L232.5 101.5L239.5 101.5Z" fill="#64645c" fill-rule="evenodd"/>
+</g>
+</g>
+</svg>
